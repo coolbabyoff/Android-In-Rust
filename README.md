@@ -22,6 +22,17 @@
 
 ---
 
+> [!WARNING]
+> **Vibe-coded project**
+>
+> Android In Rust (AIR) is a vibe-coded project developed with significant assistance from AI coding tools.
+>
+> All code is experimental and may contain bugs, incomplete implementations or architectural issues.
+>
+> AI-generated contributions are not guaranteed to be correct, secure or production-ready. Human review, testing and validation are required.
+>
+> **Use at your own risk. This project is not ready for production use.**
+
 ## About
 
 **Android In Rust (AIR)** is an open-source project aiming to progressively reimplement the Android Open Source Project (AOSP) using Rust.
