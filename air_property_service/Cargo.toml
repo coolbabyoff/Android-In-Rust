@@ -1,0 +1,16 @@
+[package]
+name = "air_property_service"
+description = "AIR property service — Android system property get/set daemon in Rust"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+# No external dependencies for the host implementation. Pure std.
+# Android-specific syscalls (/dev/binder, property sockets) are added later
+# behind cfg(target_os = "android") when the component moves to device integration.
+
+[[test]]
+name = "property_service"
+path = "tests/property_service_test.rs"
+
+[dev-dependencies]

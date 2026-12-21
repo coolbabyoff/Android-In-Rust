@@ -1,0 +1,22 @@
+# Rust / Cargo
+/target/
+/**/target/
+Cargo.lock
+*.rs.bak
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# AOSP / Android integration artifacts (kept out of the Rust repo)
+*.img
+*.zip
+out/
+.android/
