@@ -5,12 +5,11 @@ version = "0.1.0"
 edition = "2024"
 license = "Apache-2.0"
 
-# No external dependencies for the host implementation. Pure std.
+[dependencies]
+libc = "0.2.127"
+
+# Host-mode build: pure std. Android-mode build (behind cfg) adds libc-based syscalls.
 # Android-specific syscalls (/dev/binder, property sockets) are added later
 # behind cfg(target_os = "android") when the component moves to device integration.
-
-[[test]]
-name = "property_service"
-path = "tests/property_service_test.rs"
 
 [dev-dependencies]
