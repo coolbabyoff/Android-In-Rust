@@ -1,0 +1,17 @@
+[package]
+name = "air_debuggerd"
+description = "AIR debuggerd — Android native crash dumping daemon in Rust"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+# No external dependencies for the host implementation. Pure std.
+# Android-specific syscalls (signal handling, ptrace, /proc, tombstone file
+# writing) are added later behind cfg(target_os = "android") when the component
+# moves to device integration.
+
+[[test]]
+name = "debuggerd"
+path = "tests/debuggerd_test.rs"
+
+[dev-dependencies]

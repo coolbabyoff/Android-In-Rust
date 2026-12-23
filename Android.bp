@@ -1,0 +1,125 @@
+# Android.bp — Soong build definitions for Android In Rust (AIR).
+#
+# This file defines Soong modules for building AIR Rust components within an
+# AOSP source tree. It is documentation of the integration strategy and would
+# be copied into an AOSP source tree (e.g. system/core/air/) for building.
+#
+# See BUILD.md for the integration strategy overview.
+
+package {
+    default_applicable_licenses: ["Apache-2.0"],
+}
+
+// ---------------------------------------------------------------------------
+// air_property_service — Rust replacement for the AOSP property service
+//
+// AOSP reference: system/core/init/property_service.cpp
+// Socket: /dev/socket/property_service (created by init)
+// Protocol: line-based on host; binary property protocol on Android (deferred)
+// ---------------------------------------------------------------------------
+
+rust_library {
+    name: "air_property_service_lib",
+    crate_name: "air_property_service",
+    srcs: [
+        "src/lib.rs",
+        "src/protocol.rs",
+        "src/server.rs",
+        "src/store.rs",
+        "src/validation.rs",
+    ],
+    target: {
+        android: {
+            enabled: true,
+        },
+    },
+}
+
+rust_binary {
+    name: "air_property_service",
+    crate_name: "air_property_service_bin",
+    srcs: ["src/main.rs"],
+    rustlibs: ["air_property_service_lib"],
+    target: {
+        android: {
+            enabled: true,
+        },
+    },
+}
+
+// ---------------------------------------------------------------------------
+// air_logd — Rust replacement for the AOSP logd
+//
+// AOSP reference: system/logging/logd/
+// Sockets: /dev/socket/logd, /dev/socket/logdr, /dev/socket/logdw
+// Protocol: line-based on host; binary android_log_header_t protocol on Android (deferred)
+// ---------------------------------------------------------------------------
+
+rust_library {
+    name: "air_logd_lib",
+    crate_name: "air_logd",
+    srcs: [
+        "src/lib.rs",
+        "src/entry.rs",
+        "src/protocol.rs",
+        "src/server.rs",
+        "src/store.rs",
+        "src/validation.rs",
+    ],
+    target: {
+        android: {
+            enabled: true,
+        },
+    },
+}
+
+rust_binary {
+    name: "air_logd",
+    crate_name: "air_logd_bin",
+    srcs: ["src/main.rs"],
+    rustlibs: ["air_logd_lib"],
+    target: {
+        android: {
+            enabled: true,
+        },
+    },
+}
+
+// ---------------------------------------------------------------------------
+// air_debuggerd — Rust replacement for the AOSP debuggerd/tombstoned
+//
+// AOSP reference: system/core/debuggerd/
+// Sockets: /dev/socket/tombstoned_crash, /dev/socket/tombstoned_intercept,
+//          /dev/socket/tombstoned_java_trace
+// Protocol: line-based on host; binary TombstonedCrashPacket protocol on Android (deferred)
+// ---------------------------------------------------------------------------
+
+rust_library {
+    name: "air_debuggerd_lib",
+    crate_name: "air_debuggerd",
+    srcs: [
+        "src/lib.rs",
+        "src/entry.rs",
+        "src/protocol.rs",
+        "src/server.rs",
+        "src/store.rs",
+        "src/validation.rs",
+    ],
+    target: {
+        android: {
+            enabled: true,
+        },
+    },
+}
+
+rust_binary {
+    name: "air_debuggerd",
+    crate_name: "air_debuggerd_bin",
+    srcs: ["src/main.rs"],
+    rustlibs: ["air_debuggerd_lib"],
+    target: {
+        android: {
+            enabled: true,
+        },
+    },
+}

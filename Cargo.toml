@@ -1,0 +1,26 @@
+[workspace]
+# Android In Rust (AIR) — virtual workspace root.
+#
+# This is a greenfield repository. No component crates exist yet; the members
+# list is intentionally empty. Crates are added here as components are
+# implemented, studied, and tested — one at a time, per the development rules.
+#
+# See ROADMAP.md for the sequencing: Milestone 1 is the property service
+# (air_property_service), then logd and debuggerd, then Android target
+# integration.
+#
+# Do not add placeholder or fake crates. An empty members list is the honest
+# state of this repository.
+members = ["air_property_service", "air_logd", "air_debuggerd"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+opt-level = 3
